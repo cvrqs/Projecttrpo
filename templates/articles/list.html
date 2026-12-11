@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Публикации — Articles{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">БИБЛИОТЕКА ПУБЛИКАЦИЙ</p>
+  <a class="button" href="{% url 'article_create' %}">Создать публикацию</a>
+</section>
+{% if articles %}
+  <div class="article-grid">
+    {% for article in articles %}
+      <article class="article-card">
+        <div class="card-meta">{{ article.created_at|date:"d.m.Y" }} · {{ article.author }}</div>
+        <h3><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h3>
+        <p>{{ article.content|truncatechars:150 }}</p>
+        <a class="read-more" href="{% url 'article_detail' article.pk %}">Читать статью →</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty"><div class="empty-icon"></div><h3>Пока нет публикаций</h3><p>Создайте первую статью - она появится здесь.</p><a class="button" href="{% url 'article_create' %}">Добавить статью</a></div>
+{% endif %}
+{% endblock %}

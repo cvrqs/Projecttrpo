@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Удаление — Articles{% endblock %}
+{% block content %}
+<div class="form-panel">
+  <p class="eyebrow">УДАЛЕНИЕ</p><h1>Удалить публикацию?</h1>
+  <p>Вы действительно хотите удалить «{{ article.title }}»? Это действие нельзя отменить.</p>
+  <form method="post">{% csrf_token %}<div class="actions"><button class="button button-danger" type="submit">Да, удалить</button><a class="cancel-link" href="{% url 'article_detail' article.pk %}">Отмена</a></div></form>
+</div>
+{% endblock %}
